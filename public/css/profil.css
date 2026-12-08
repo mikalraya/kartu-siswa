@@ -1,0 +1,280 @@
+/*
+ * Halaman profil publik (terbuka saat kartu di-tap).
+ * Ide desain: kartu pelajar fisik yang "keluar" dari dompet. Gaya kartunya ada di kartu.css.
+ * Di HP satu kolom yang tenang; di layar lebar kartu menempel di kiri dan isi profil di kanan.
+ */
+:root {
+    --paper: #e9edf2;
+    --surface: #ffffff;
+    --ink: #14233a;
+    --muted: #536276;
+    --line: #d3dae3;
+    --seragam: #1f3a5f;
+    --seragam-2: #2b5583;
+    --emas: #d9a21b;
+    --ok: #1a7a4d;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+img { max-width: 100%; }
+a { color: var(--seragam); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--emas); outline-offset: 3px; border-radius: 4px; }
+
+.page {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 24px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+}
+
+/* Kartu "keluar dari dompet" sekali saat halaman dibuka. Kartu nonaktif tidak ikut, karena tidak memakai .flip. */
+.page .flip { animation: keluar-dompet .7s cubic-bezier(.2,.8,.2,1) both; }
+.page .holo::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.85) 50%, transparent 60%);
+    transform: translateX(-120%);
+    animation: kilau 1.1s .55s ease-out both;
+}
+
+@keyframes keluar-dompet {
+    from { opacity: 0; transform: translateY(28px) rotate(-2.5deg) scale(.97); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes kilau { to { transform: translateX(120%); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .page .flip, .page .holo::after { animation: none; }
+}
+
+/* Status kartu: titik hijau menandai kartu yang benar-benar aktif */
+.card-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 4px 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+
+/* ================= Isi profil ================= */
+.intro { margin-top: 32px; }
+.headline {
+    margin: 0;
+    font-size: clamp(24px, 6.4vw, 30px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.bio { margin: 12px 0 0; color: var(--muted); max-width: 62ch; white-space: pre-line; }
+
+.actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1.5px solid var(--seragam);
+    background: var(--seragam);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:hover { background: var(--seragam-2); border-color: var(--seragam-2); }
+.btn svg { width: 18px; height: 18px; }
+.btn-ghost { background: var(--surface); color: var(--seragam); }
+.btn-ghost:hover { background: #f4f6f9; }
+.btn-small { padding: 8px 14px; font-size: 14px; }
+
+.section { margin-top: 40px; }
+.section h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.count { font-size: 14px; font-weight: 600; color: var(--muted); }
+
+/* Keahlian */
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.skills li {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Linimasa: pengalaman & pendidikan memang berurutan waktu */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 22px 4px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--seragam);
+}
+.timeline li:first-child::before { background: var(--seragam); }
+.t-period { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.t-title { font-weight: 700; line-height: 1.35; }
+.t-sub { color: var(--muted); font-size: 15px; }
+.t-desc { margin: 6px 0 0; font-size: 15px; white-space: pre-line; }
+
+/* Baris sederhana untuk organisasi & prestasi */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+.rows .t-period { white-space: nowrap; }
+
+/* Rekap nilai: satu baris per semester, daftar mapel terbuka saat diketuk */
+.grades > li { display: block; padding: 0; }
+.grades summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    padding: 4px 0;
+    cursor: pointer;
+    list-style: none;
+}
+.grades summary::-webkit-details-marker { display: none; }
+/* Panah 12x12 dengan titik tengah tepat di tengah kotak */
+.grades summary .t-title::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    vertical-align: middle;
+    background: var(--muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.25 2.5 7.75 6l-3.5 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.25 2.5 7.75 6l-3.5 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+}
+.grades details[open] summary .t-title::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.25 6 7.75l3.5-3.5'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.25 6 7.75l3.5-3.5'/%3E%3C/svg%3E");
+}
+.score { font-weight: 700; font-variant-numeric: tabular-nums; }
+.grade-list { list-style: none; margin: 0 0 10px; padding: 0 0 0 1em; }
+.grade-list li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-size: 15px; color: var(--muted); }
+.grade-list .score { color: var(--ink); }
+
+/* Portofolio: daftar, bukan kotak-kotak seragam */
+.works { list-style: none; margin: 0; padding: 0; }
+.work { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.work:first-child { padding-top: 0; }
+.work:last-child { border-bottom: 0; }
+.work-thumb {
+    width: 84px;
+    height: 84px;
+    border-radius: 12px;
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--seragam);
+    background:
+        repeating-linear-gradient(45deg, rgba(31,58,95,.06) 0 6px, transparent 6px 12px),
+        #dfe6ef;
+}
+.work-meta { font-size: 13px; color: var(--muted); }
+.work-title { margin: 2px 0 0; font-size: 16px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.work-desc {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.work-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; }
+
+/* Dokumen PDF */
+.docs { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.doc { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.doc:last-child { border-bottom: 0; }
+.doc > div { min-width: 0; }
+.doc-icon { width: 32px; height: 40px; flex: none; }
+.doc-title { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.doc-size { font-size: 13px; color: var(--muted); }
+.doc .btn { margin-left: auto; flex: none; }
+
+.empty-profile {
+    margin-top: 40px;
+    padding: 24px;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Kartu nonaktif / hilang */
+.off-msg { margin-top: 28px; }
+.off-msg h1 { font-size: 24px; margin: 0 0 8px; line-height: 1.25; }
+.off-msg p { color: var(--muted); margin: 0; }
+
+@media (min-width: 600px) {
+    .page { padding-top: 48px; padding-bottom: 64px; }
+}
+
+/* Layar lebar: kartu dan perkenalan menempel di kiri, CV dan karya di kanan */
+@media (min-width: 960px) {
+    .page.profile {
+        max-width: 1080px;
+        display: grid;
+        grid-template-columns: 400px minmax(0, 1fr);
+        column-gap: 56px;
+        align-items: start;
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+    .profile-aside { position: sticky; top: 40px; }
+    .profile-body > .section:first-child, .profile-body > .empty-profile:first-child { margin-top: 0; }
+    .headline { font-size: 26px; }
+}
